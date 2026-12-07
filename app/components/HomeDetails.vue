@@ -72,7 +72,9 @@
           <span class="section-kicker">Tools I work with</span>
           <h2 id="tools-heading">The working set.</h2>
           <ul class="technology-list" aria-label="Technologies">
-            <li v-for="technology in profile.stack.technologies" :key="technology">{{ technology }}</li>
+            <li v-for="technology in technologyLinks" :key="technology.href">
+              <a :href="technology.href">{{ technology.label }}</a>
+            </li>
           </ul>
           <ProfileActivityStats compact class="tools-activity" />
         </section>
@@ -142,7 +144,7 @@
 </template>
 
 <script setup>
-import { profile } from '~/data/profile'
+import { profile, technologyLinks } from '~/data/profile'
 
 const posthog = usePostHog()
 const explorations = [
@@ -464,6 +466,19 @@ details[open]:has(> summary:focus-visible) > p {
   margin-inline: 11px;
   color: #a5a9b0;
   content: '/';
+}
+
+.technology-list a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--home-line, #d8dbdf);
+  text-underline-offset: 3px;
+}
+
+.technology-list a:hover,
+.technology-list a:focus-visible {
+  color: var(--home-blue, #2949ed);
+  text-decoration-color: currentColor;
 }
 
 .exploration-list {

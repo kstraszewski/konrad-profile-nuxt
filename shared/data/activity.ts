@@ -1,10 +1,9 @@
-// Rounded total from ChatGPT, confirmed by Konrad on 17 November 2026.
-// This is a manual snapshot; GitHub contributions are fetched separately.
+// Manual Codex usage snapshot confirmed by Konrad.
 export const codexUsage = {
-  totalTokens: 105_300_000_000,
+  totalTokens: 125_600_000_000,
   approximate: true,
-  recordedAt: '2026-11-17',
-  source: 'ChatGPT usage total confirmed by Konrad',
+  recordedAt: '2026-12-07',
+  source: 'Codex usage total confirmed by Konrad',
 } as const
 
 export const formatCodexTokens = () => new Intl.NumberFormat('en-US', {

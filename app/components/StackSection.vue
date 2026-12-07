@@ -6,20 +6,21 @@
       </SerifHeading>
 
       <div class="stack__tech-list" aria-label="Technologies">
-        <div
-          v-for="item in profile.stack.technologies"
-          :key="item"
+        <a
+          v-for="item in technologyLinks"
+          :key="item.href"
+          :href="item.href"
           class="stack__tech"
         >
-          {{ item }}
-        </div>
+          {{ item.label }}
+        </a>
       </div>
     </TwoCol>
   </section>
 </template>
 
 <script setup>
-import { profile } from '~/data/profile'
+import { profile, technologyLinks } from '~/data/profile'
 </script>
 
 <style scoped>
@@ -51,7 +52,8 @@ import { profile } from '~/data/profile'
   transition: background 0.18s ease, color 0.18s ease;
 }
 
-.stack__tech:hover {
+.stack__tech:hover,
+.stack__tech:focus-visible {
   background: var(--ink);
   color: var(--bg);
 }

@@ -10,6 +10,30 @@ const aiEnablementHighlights = [
   groupAiWorkshops
 ] as const
 
+export const technologyLinks = [
+  { label: 'Nuxt', href: 'https://nuxt.com/docs/4.x/getting-started/introduction' },
+  { label: 'Vue', href: 'https://vuejs.org/guide/introduction.html' },
+  { label: 'Expo', href: 'https://docs.expo.dev/' },
+  { label: 'Supabase', href: 'https://supabase.com/docs' },
+  { label: 'PostgreSQL', href: 'https://www.postgresql.org/docs/' },
+  { label: 'Redis', href: 'https://redis.io/docs/latest/' },
+  { label: 'AI SDK', href: 'https://ai-sdk.dev/' },
+  { label: 'vercel/eve', href: 'https://github.com/vercel/eve' },
+  { label: 'Sandboxes', href: 'https://vercel.com/docs/sandbox' },
+  { label: 'Cloudflare Sandboxes', href: 'https://developers.cloudflare.com/sandbox/' },
+  { label: 'agent-browser', href: 'https://agent-browser.dev/' },
+  { label: 'e2e by TesterArmy', href: 'https://e2e.com/' },
+  { label: 'PostHog', href: 'https://posthog.com/docs' },
+  { label: 'Neon', href: 'https://neon.com/docs' },
+  { label: 'LangChain', href: 'https://docs.langchain.com/' },
+  { label: 'Dify', href: 'https://docs.dify.ai/en/home' },
+  { label: 'n8n', href: 'https://docs.n8n.io/' },
+  { label: 'OpenClaw', href: 'https://openclaw.ai/' },
+  { label: 'MCP Apps', href: 'https://modelcontextprotocol.io/extensions/apps/overview' },
+  { label: 'Gemini SDK', href: 'https://github.com/googleapis/js-genai' },
+  { label: 'OpenAI SDK', href: 'https://github.com/openai/openai-node' }
+] as const
+
 export const profile = {
   plane,
   oferteo,
@@ -316,29 +340,7 @@ export const profile = {
     sub: 'Current build surface',
     heading:
       'The technologies I reach for when the work is product, AI, and data-heavy interfaces.',
-    technologies: [
-      'Nuxt',
-      'Vue',
-      'Expo',
-      'Supabase',
-      'PostgreSQL',
-      'Redis',
-      'AI SDK',
-      'eve',
-      'Sandboxes',
-      'Cloudflare Sandboxes',
-      'agent-browser',
-      'e2e by TesterArmy',
-      'PostHog',
-      'Neon',
-      'LangChain',
-      'Dify',
-      'n8n',
-      'OpenClaw',
-      'MCP Apps',
-      'Gemini SDK',
-      'OpenAI SDK'
-    ]
+    technologies: technologyLinks.map(({ label }) => label)
   },
   track: {
     label: '§ 06 · Track record',
